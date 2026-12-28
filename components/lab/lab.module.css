@@ -1,0 +1,1154 @@
+.lab {
+  --night: #071a22;
+  --petrol: #0f3441;
+  --paper: #eef2ea;
+  --mist: #b4c8c9;
+  --tungsten: #ffb45c;
+  --edge: rgb(180 200 201 / 0.28);
+  --pad: clamp(20px, 5vw, 80px);
+  --glass: linear-gradient(180deg, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.05) 48%, rgb(255 255 255 / 0.11));
+  --glass-edge: rgb(255 255 255 / 0.24);
+  --glass-light: inset 0 1px 0 rgb(255 255 255 / 0.42), inset 0 -10px 18px -12px rgb(255 255 255 / 0.32), 0 12px 32px -14px rgb(0 0 0 / 0.7);
+
+  /* The AI twin widget reads the site theme, so hand it the lab's colours. */
+  --bg: var(--night);
+  --surface: rgb(238 242 234 / 0.05);
+  --surface-2: rgb(238 242 234 / 0.1);
+  --ink: var(--paper);
+  --muted: var(--mist);
+  --line: var(--edge);
+  --accent: var(--tungsten);
+  --accent-dark: #e8953a;
+  --glass-bg: rgb(7 26 34 / 0.92);
+
+  position: relative;
+  overflow: clip;
+  background: var(--night);
+  color: var(--paper);
+  color-scheme: dark;
+  --font-sans: var(--font-lab);
+  font-family: var(--font-lab), system-ui, sans-serif;
+  font-size: 1.125rem;
+  font-weight: 350;
+  line-height: 1.55;
+  letter-spacing: 0;
+}
+
+/* Shows when a phone lets you pull past the end of the page. */
+:global(html):has(.lab),
+:global(body):has(.lab) {
+  background: #071a22;
+}
+
+.lab :is(h1, h2, h3) {
+  margin: 0;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.lab p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.lab ul,
+.lab dl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lab :focus-visible {
+  outline: 2px solid var(--tungsten);
+  outline-offset: 4px;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ── 3D hall ─────────────────────────────── */
+
+.canvas {
+  position: fixed;
+  inset: 0;
+  height: 100lvh;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+  pointer-events: none;
+  font-family: var(--font-display), system-ui, sans-serif;
+}
+
+.canvas[data-ready="true"] {
+  opacity: 1;
+}
+
+/* Cards and photos come forward while the hall drops back. */
+.lab[data-dim] .canvas[data-ready="true"] {
+  opacity: 0.3;
+}
+
+.canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ── Header ──────────────────────────────── */
+
+.header {
+  position: fixed;
+  z-index: 20;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 14px var(--pad) 40px;
+  background: linear-gradient(rgb(7 26 34 / 0.92), rgb(7 26 34 / 0.78) 38%, rgb(7 26 34 / 0.4) 66%, rgb(7 26 34 / 0.12) 86%, rgb(7 26 34 / 0));
+  pointer-events: none;
+}
+
+/* Text scrolling underneath softens away before it reaches the links. */
+.header::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  mask-image: linear-gradient(#000 45%, transparent);
+}
+
+.header > * {
+  pointer-events: auto;
+}
+
+.brand {
+  margin-right: auto;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.links {
+  display: flex;
+  gap: 28px;
+}
+
+.links a,
+.brand {
+  padding: 8px 0;
+}
+
+.links a:hover {
+  color: var(--tungsten);
+}
+
+/* ── Glass ───────────────────────────────── */
+
+.primary,
+.secondary,
+.round,
+.lab :global(.ai-twin-fab) {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--glass-edge);
+  border-radius: 999px;
+  background: var(--glass);
+  box-shadow: var(--glass-light);
+  -webkit-backdrop-filter: blur(14px) saturate(170%);
+  backdrop-filter: blur(14px) saturate(170%);
+  color: var(--paper);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.lab :global(.ai-twin-fab) {
+  position: fixed;
+}
+
+/* A streak of light crosses the glass when you point at it. */
+.primary::after,
+.secondary::after,
+.lab :global(.ai-twin-fab)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.5) 50%, transparent 65%);
+  transform: translateX(-110%);
+  pointer-events: none;
+}
+
+.primary:hover::after,
+.secondary:hover::after,
+.lab :global(.ai-twin-fab):hover::after {
+  transform: translateX(110%);
+  transition: transform 0.65s ease;
+}
+
+.primary:hover,
+.secondary:hover,
+.round:hover {
+  border-color: rgb(255 255 255 / 0.6);
+}
+
+.primary:active,
+.secondary:active {
+  transform: scale(0.97);
+}
+
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 50px;
+  padding: 0 26px;
+}
+
+.primary {
+  --glass: linear-gradient(180deg, rgb(255 226 184 / 0.96), rgb(255 184 100 / 0.92) 50%, rgb(255 204 138 / 0.94));
+  --glass-edge: rgb(255 226 186 / 0.75);
+  color: #1b1206;
+  font-weight: 600;
+}
+
+.menu {
+  display: none;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+
+/* ── Floor plan ──────────────────────────── */
+
+.plan {
+  position: fixed;
+  z-index: 15;
+  top: 50%;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 18px;
+  height: min(46vh, 420px);
+  transform: translateY(-50%);
+}
+
+.plan a {
+  position: relative;
+  flex: 1 1 14px;
+  border: 1px solid var(--glass-edge);
+  border-radius: 7px;
+  background: rgb(255 255 255 / 0.07);
+}
+
+.plan a span {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 12px);
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgb(7 26 34 / 0.85);
+  font-size: 0.9375rem;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(-50%);
+  transition: opacity 0.15s;
+  pointer-events: none;
+}
+
+.plan a:hover span,
+.plan a:focus-visible span {
+  opacity: 1;
+}
+
+.plan a:hover,
+.plan a[aria-current] {
+  border-color: rgb(255 180 92 / 0.7);
+  background: rgb(255 180 92 / 0.25);
+}
+
+.planDot {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--at, 0) * 100%);
+  left: 4.5px;
+  width: 9px;
+  height: 9px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: var(--tungsten);
+  box-shadow: 0 0 10px var(--tungsten);
+  pointer-events: none;
+}
+
+/* ── Entrance ────────────────────────────── */
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 100svh;
+  margin-bottom: 55svh;
+}
+
+.heroCopy {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(24px, 6vw, 96px);
+  width: 100%;
+  padding: 90px calc(var(--pad) + 40px) clamp(32px, 7vh, 72px) var(--pad);
+}
+
+.lab .hero h1 {
+  max-width: 11em;
+  font-size: clamp(1.95rem, 4.5vw, 4.4rem);
+}
+
+.hero p {
+  max-width: 44ch;
+  font-size: 1.25rem;
+}
+
+/* Fades in under the words and out again well past them, so it never ends in a line. */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 22svh 0 -52svh;
+  background: linear-gradient(
+    rgb(7 26 34 / 0),
+    rgb(7 26 34 / 0.1) 12%,
+    rgb(7 26 34 / 0.34) 26%,
+    rgb(7 26 34 / 0.6) 38%,
+    rgb(7 26 34 / 0.72) 48%,
+    rgb(7 26 34 / 0.68) 58%,
+    rgb(7 26 34 / 0.46) 70%,
+    rgb(7 26 34 / 0.2) 83%,
+    rgb(7 26 34 / 0.05) 94%,
+    rgb(7 26 34 / 0)
+  );
+  pointer-events: none;
+}
+
+/* ── Rooms ───────────────────────────────── */
+
+.room {
+  position: relative;
+  height: 145svh;
+  margin-bottom: 55svh;
+}
+
+.frame {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  min-height: 100svh;
+  padding: 100px var(--pad);
+}
+
+.room[data-side="right"] .frame {
+  justify-content: flex-end;
+  padding-right: calc(var(--pad) + 44px);
+}
+
+.room[data-kind="about"] .frame {
+  gap: 36px;
+}
+
+.room[data-flow] {
+  height: auto;
+}
+
+.room[data-flow] .frame {
+  position: relative;
+}
+
+.copy {
+  position: relative;
+  display: grid;
+  gap: 18px;
+  width: min(100%, 31rem);
+}
+
+/* A soft pool of shadow keeps the words readable over the lights. */
+.copy::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -38% -34% -38% -60%;
+  background: radial-gradient(closest-side, rgb(5 19 25 / 0.86), rgb(5 19 25 / 0.78) 30%, rgb(5 19 25 / 0.55) 55%, rgb(5 19 25 / 0.24) 76%, rgb(5 19 25 / 0.06) 91%, rgb(5 19 25 / 0));
+}
+
+.room[data-side="right"] .copy::before {
+  inset: -38% -60% -38% -34%;
+}
+
+.room[data-flow] .copy::before {
+  position: absolute;
+  inset: -12% -34% -12% -60%;
+}
+
+.lab .copy h2,
+.title {
+  font-size: clamp(1.75rem, 3.5vw, 3rem);
+}
+
+.longTitle {
+  font-size: clamp(1.5rem, 2.7vw, 2.3rem);
+}
+
+.copy p {
+  color: var(--mist);
+}
+
+.lab .copy .lead {
+  color: var(--paper);
+  font-size: 1.3125rem;
+  line-height: 1.45;
+}
+
+.lab .copy .fact {
+  font-size: 1.0625rem;
+}
+
+.lab .copy .award {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--tungsten);
+  font-weight: 500;
+}
+
+.award svg {
+  flex: none;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+/* ── Experience ──────────────────────────── */
+
+.points {
+  display: grid;
+  gap: 8px;
+}
+
+.points li {
+  position: relative;
+  padding-left: 22px;
+  color: var(--mist);
+  line-height: 1.45;
+}
+
+/* Small lamps, like the ones along the hall floor. */
+.points li::before {
+  content: "";
+  position: absolute;
+  top: 0.62em;
+  left: 0;
+  width: 11px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--tungsten);
+  box-shadow: 0 0 9px var(--tungsten);
+}
+
+/* A glass rail beside the chat button. It stays put while its light follows the scroll. */
+.timeline {
+  position: fixed;
+  z-index: 14;
+  right: 252px;
+  bottom: 24px;
+  left: var(--pad);
+  max-width: 60rem;
+  height: 60px;
+  padding: 3px 28px 0;
+  border: 1px solid var(--glass-edge);
+  border-radius: 30px;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.13), rgb(255 255 255 / 0.03) 50%, rgb(255 255 255 / 0.07)), rgb(7 26 34 / 0.62);
+  box-shadow: var(--glass-light);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+  opacity: var(--show, 0);
+  transform: translateY(calc((1 - var(--show, 0)) * 36px));
+  visibility: hidden;
+}
+
+.timeline > div {
+  position: relative;
+  height: 100%;
+}
+
+.timeline > div::before {
+  content: "";
+  position: absolute;
+  inset: 16px 0 auto;
+  height: 2px;
+  background: var(--edge);
+}
+
+/* The bar is slim, but its whole height can be tapped. */
+.timeline a {
+  position: absolute;
+  top: 0;
+  height: 34px;
+}
+
+.timeline a::before,
+.lit {
+  position: absolute;
+  border: 1px solid var(--glass-edge);
+  border-radius: 999px;
+}
+
+.timeline a::before {
+  content: "";
+  inset: 11px 0;
+  background: linear-gradient(rgb(255 255 255 / 0.28), rgb(255 255 255 / 0.1)), rgb(9 32 41);
+  transition: border-color 0.2s;
+}
+
+.timeline a:hover::before {
+  border-color: var(--paper);
+}
+
+.lit {
+  top: 11px;
+  left: var(--from, 0%);
+  width: calc(var(--to, 0%) - var(--from, 0%) - 3px);
+  height: 12px;
+  border-color: #ffe0b4;
+  background: linear-gradient(#ffd092, #f59f3f);
+  box-shadow: 0 0 20px rgb(255 180 92 / 0.6);
+  pointer-events: none;
+}
+
+/* The exact spot you have scrolled to. */
+.spark {
+  position: absolute;
+  top: 9px;
+  left: var(--spark, 0%);
+  width: 16px;
+  height: 16px;
+  margin-left: -9px;
+  border-radius: 50%;
+  background: radial-gradient(#fff 30%, #ffe9c9 60%, #ffcf8e);
+  box-shadow: 0 0 6px #fff, 0 0 22px 4px rgb(255 196 122 / 0.85);
+  pointer-events: none;
+}
+
+.timeline span {
+  position: absolute;
+  top: 31px;
+  color: var(--mist);
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  pointer-events: none;
+}
+
+/* ── Portrait ────────────────────────────── */
+
+.portrait {
+  position: relative;
+  flex: 0 1 25rem;
+  min-width: 0;
+  margin: 0 clamp(20px, 5vw, 90px) 0 auto;
+  overflow: hidden;
+  border-radius: 32px;
+}
+
+/* The pane stops short of the hair, so the head stands in front of the glass. */
+.portrait::before {
+  content: "";
+  position: absolute;
+  inset: 13% 0 0;
+  border: 1px solid var(--glass-edge);
+  border-radius: 32px;
+  background:
+    radial-gradient(75% 60% at 50% 34%, rgb(255 196 122 / 0.5), rgb(255 180 92 / 0.12) 60%, transparent),
+    linear-gradient(165deg, rgb(255 255 255 / 0.24), rgb(143 233 228 / 0.12) 55%, rgb(255 255 255 / 0.08));
+  box-shadow: var(--glass-light);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+}
+
+.portrait img {
+  position: relative;
+  display: block;
+  width: 92%;
+  height: auto;
+  margin-inline: auto;
+}
+
+/* ── Parts wall ──────────────────────────── */
+
+.drawers {
+  display: grid;
+  gap: 12px;
+}
+
+.lab .drawers dt {
+  color: var(--paper);
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.lab .drawers dd {
+  margin: 0;
+  color: var(--mist);
+  line-height: 1.4;
+}
+
+/* ── Wins ────────────────────────────────── */
+
+.room[data-wide] {
+  margin-bottom: 26svh;
+}
+
+.room[data-wide] .frame {
+  padding: 92px calc(var(--pad) + 26px) 40px var(--pad);
+}
+
+.wide {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  width: 100%;
+  max-width: 88rem;
+  margin-inline: auto;
+}
+
+.lab .wide h2 {
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+}
+
+.wins {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(212px, 1fr));
+  gap: 16px;
+}
+
+.wins li {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: 24px;
+  background:
+    linear-gradient(165deg, rgb(255 255 255 / 0.15), rgb(255 255 255 / 0.05) 45%, rgb(255 255 255 / 0.08)),
+    rgb(9 32 41 / 0.72);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3), 0 24px 48px -28px rgb(0 0 0 / 0.9);
+}
+
+.winPhoto {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  margin: 8px 8px 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 17px;
+  background: linear-gradient(160deg, rgb(255 180 92 / 0.3), rgb(255 180 92 / 0.05));
+  color: var(--tungsten);
+}
+
+button.winPhoto {
+  cursor: zoom-in;
+}
+
+.winPhoto img {
+  object-fit: cover;
+  object-position: 50% 45%;
+  transition: transform 0.35s ease;
+}
+
+/* Wide group photos are shown whole, over a blurred copy of themselves. */
+.winPhoto[data-wide] img {
+  object-fit: contain;
+}
+
+.winPhoto[data-wide] img:first-child {
+  object-fit: cover;
+  filter: blur(18px) brightness(0.6);
+  scale: 1.2;
+}
+
+.winPhoto:hover img:last-child {
+  transform: scale(1.04);
+}
+
+.winText {
+  display: grid;
+  gap: 5px;
+  padding: 14px 16px 18px;
+}
+
+.lab .winText h3 {
+  font-size: 1.0625rem;
+  line-height: 1.25;
+}
+
+.winText p {
+  color: var(--mist);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.lab .winText .org {
+  color: var(--tungsten);
+  font-weight: 500;
+}
+
+/* ── Gallery ─────────────────────────────── */
+
+.wall {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+.wallRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.photo {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 14px;
+  background: var(--petrol);
+  box-shadow: 0 14px 30px -18px rgb(0 0 0 / 0.9);
+  cursor: zoom-in;
+  transition: transform 0.25s ease;
+}
+
+.photo img {
+  object-fit: cover;
+}
+
+.photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18), inset 0 1px 0 rgb(255 255 255 / 0.35);
+}
+
+.photo span {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 34px 12px 10px;
+  background: linear-gradient(rgb(5 19 25 / 0), rgb(5 19 25 / 0.9) 70%);
+  color: var(--paper);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: left;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.photo:hover,
+.photo:focus-visible {
+  z-index: 1;
+  transform: scale(1.04);
+}
+
+.photo:hover span,
+.photo:focus-visible span {
+  opacity: 1;
+}
+
+/* ── Photo viewer ────────────────────────── */
+
+.lightbox {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+
+.lightbox[open] {
+  display: grid;
+  place-items: center;
+}
+
+.lightbox::backdrop {
+  background: rgb(4 15 20 / 0.86);
+  backdrop-filter: blur(16px);
+}
+
+.lightbox figure {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  margin: 0;
+}
+
+.lightbox img {
+  /* As large as fits both ways, so the frame always hugs the photo. */
+  width: min(88vw, 960px, calc(min(78dvh, 760px) * var(--ratio)));
+  height: auto;
+  border-radius: 20px;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.2), 0 40px 90px -30px #000;
+}
+
+.lightbox figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  width: 0;
+  min-width: 100%;
+}
+
+.lightbox figcaption span:last-child {
+  flex: none;
+  color: var(--mist);
+}
+
+.round {
+  position: fixed;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+}
+
+.round[data-at="previous"] {
+  top: calc(50% - 26px);
+  left: max(12px, 3vw);
+}
+
+.round[data-at="next"] {
+  top: calc(50% - 26px);
+  right: max(12px, 3vw);
+}
+
+.round[data-at="close"] {
+  top: 16px;
+  right: max(12px, 3vw);
+}
+
+/* ── Roles ───────────────────────────────── */
+
+.roles {
+  display: grid;
+  gap: 24px;
+}
+
+.roles li {
+  display: grid;
+  gap: 5px;
+}
+
+.lab .roles h3 {
+  font-size: 1.125rem;
+  line-height: 1.3;
+}
+
+.lab .copy .org {
+  color: var(--paper);
+}
+
+.roles li > a,
+.winText a {
+  width: max-content;
+  color: var(--tungsten);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ── Contact ─────────────────────────────── */
+
+.contact {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 120svh;
+}
+
+.contact > div {
+  display: grid;
+  gap: 20px;
+  width: 100%;
+  padding: 160px var(--pad) clamp(40px, 9vh, 88px);
+  background: linear-gradient(rgb(7 20 26 / 0), rgb(7 20 26 / 0.12) 14%, rgb(7 20 26 / 0.42) 32%, rgb(7 20 26 / 0.7) 52%, rgb(7 20 26 / 0.84) 74%, rgb(7 20 26 / 0.88));
+}
+
+.lab .contact h2 {
+  font-size: clamp(2rem, 5.4vw, 5rem);
+}
+
+.contact p {
+  max-width: 58ch;
+  font-size: 1.25rem;
+}
+
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+}
+
+.social a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.social a:hover {
+  color: var(--tungsten);
+}
+
+/* Narrow windows: one column, so the words stay clear of the sign. */
+@media (max-width: 1000px) {
+  .header,
+  .links {
+    gap: 20px;
+  }
+
+  .heroCopy {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+/* ── Small and portrait screens ──────────── */
+
+@media (max-width: 760px), (max-aspect-ratio: 9/10) {
+  .plan {
+    display: none;
+  }
+
+  .header {
+    gap: 8px;
+    padding-block: 12px;
+  }
+
+  .menu {
+    display: grid;
+    margin-right: -12px;
+  }
+
+  .links {
+    position: absolute;
+    top: 100%;
+    right: var(--pad);
+    display: none;
+    flex-direction: column;
+    gap: 0;
+    min-width: 200px;
+    padding: 8px 20px;
+    border: 1px solid var(--glass-edge);
+    border-radius: 22px;
+    background: rgb(7 26 34 / 0.72);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    backdrop-filter: blur(22px) saturate(160%);
+    box-shadow: var(--glass-light);
+  }
+
+  .links[data-open] {
+    display: flex;
+  }
+
+  .links a {
+    padding: 12px 0;
+  }
+
+  .heroCopy {
+    gap: 18px;
+    padding-inline: var(--pad);
+    padding-bottom: 96px;
+  }
+
+  .hero p,
+  .lab .copy .lead {
+    font-size: 1.125rem;
+  }
+
+  /* The subject keeps the top of the screen and the words take the bottom. */
+  .room {
+    height: auto;
+  }
+
+  .room[data-kind="about"] .frame {
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 28px;
+    padding-top: 88px;
+  }
+
+  .portrait {
+    flex: none;
+    width: min(74vw, 20rem);
+    margin: 0;
+  }
+
+  .frame,
+  .room[data-side="right"] .frame {
+    position: relative;
+    align-items: flex-end;
+    justify-content: flex-start;
+    padding: 46svh var(--pad) 88px;
+  }
+
+  .room:not([data-wide])::before {
+    content: "";
+    position: absolute;
+    inset: 20svh 0 -46svh;
+    background: linear-gradient(
+      rgb(7 26 34 / 0),
+      rgb(7 26 34 / 0.16) 7svh,
+      rgb(7 26 34 / 0.5) 16svh,
+      rgb(7 26 34 / 0.78) 26svh,
+      rgb(7 26 34 / 0.86) 36svh,
+      rgb(7 26 34 / 0.86) calc(100% - 52svh),
+      rgb(7 26 34 / 0.62) calc(100% - 36svh),
+      rgb(7 26 34 / 0.3) calc(100% - 20svh),
+      rgb(7 26 34 / 0.08) calc(100% - 7svh),
+      rgb(7 26 34 / 0)
+    );
+    pointer-events: none;
+  }
+
+  .room[data-wide] .frame {
+    padding: 84px var(--pad) 40px;
+  }
+
+  .copy {
+    gap: 14px;
+    width: 100%;
+    max-width: 40rem;
+  }
+
+  .copy::before,
+  .room[data-flow] .copy::before,
+  .room[data-side="right"] .copy::before {
+    display: none;
+  }
+
+  .contact > div {
+    padding-bottom: 100px;
+  }
+}
+
+@media (max-width: 560px) {
+  .header {
+    gap: 6px;
+  }
+
+  .brand {
+    font-size: 0.875rem;
+  }
+
+
+  /* Only the icon on phones, so it never covers a line of text. Its label stays for screen readers. */
+  .lab :global(.ai-twin-fab) {
+    right: 16px;
+    bottom: 16px;
+    width: 56px;
+    height: 56px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .lab :global(.ai-twin-fab) span {
+    display: none;
+  }
+
+  .timeline {
+    right: 84px;
+    bottom: 16px;
+    left: 16px;
+    height: 56px;
+    padding: 1px 22px 0;
+  }
+
+  /* Under the photo, within reach of a thumb and clear of faces. */
+  .round[data-at="previous"],
+  .round[data-at="next"] {
+    top: auto;
+    bottom: 28px;
+  }
+
+  .round[data-at="previous"] {
+    left: calc(50% - 62px);
+  }
+
+  .round[data-at="next"] {
+    right: calc(50% - 62px);
+  }
+
+  .wins {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .wins li {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .winPhoto {
+    flex: 0 0 38%;
+    margin: 8px 0 8px 8px;
+  }
+
+  .winText {
+    flex: 1;
+    padding: 12px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo,
+  .winPhoto img,
+  .primary::after,
+  .secondary::after,
+  .lab :global(.ai-twin-fab)::after {
+    transition: none !important;
+  }
+
+  .canvas,
+  .plan a span {
+    transition: none;
+  }
+}

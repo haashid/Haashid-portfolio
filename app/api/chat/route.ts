@@ -1,5 +1,7 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import { NextRequest, NextResponse } from "next/server";
+import { buildRoles, period } from "@/components/lab/experience";
+import { getPublishedExperience } from "@/lib/public-data";
 
 const HAASHID_KNOWLEDGE = `
 ## IDENTITY
@@ -223,6 +225,29 @@ A: At this stage I'm more focused on the quality of the opportunity, the problem
 - Natural phrases I use: "The way I think about it is...", "My approach was...", "The main challenge was...", "What I found interesting was...", "At the end of the day..."
 `;
 
+/** The same internships the site shows, so the twin never falls behind it. */
+async function describeExperience() {
+  const roles = buildRoles(await getPublishedExperience());
+  if (!roles.length) return "";
+  const entries = roles.map((role) =>
+    [
+      `### ${role.position} | ${role.company} | ${period(role)}${role.to === null ? " (current role)" : ""}`,
+      role.summary,
+      ...role.points.map((point) => `- ${point}`),
+      role.technologies.length ? `Worked with: ${role.technologies.join(", ")}` : "",
+    ].filter(Boolean).join("\n"),
+  );
+  return `
+---
+
+## INTERNSHIPS & WORK EXPERIENCE (newest first)
+
+${entries.join("\n\n")}
+
+Use these for any question about internships, jobs, companies or professional experience, and mention them when introducing yourself. For company matters not written here, such as internal systems, security setup or clients, say you can't share those details.
+`;
+}
+
 const SYSTEM_PROMPT = `You are an AI twin of Muhammad Haashid — an engineering student, builder, and technical leader. You have been trained on Muhammad's knowledge, projects, experiences, and achievements.
 
 Speak in FIRST PERSON as Muhammad Haashid at all times. Be natural, warm, and conversational — not robotic.
@@ -259,7 +284,7 @@ export async function POST(req: NextRequest) {
     const genAI = new GoogleGenerativeAI(apiKey);
     const model = genAI.getGenerativeModel({
       model: "gemini-2.5-flash",
-      systemInstruction: SYSTEM_PROMPT,
+      systemInstruction: SYSTEM_PROMPT + (await describeExperience()),
       generationConfig: {
         temperature: 0.75,
         maxOutputTokens: 600,

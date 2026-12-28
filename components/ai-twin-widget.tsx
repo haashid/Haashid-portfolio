@@ -10,6 +10,7 @@ interface Message {
 
 const STARTERS = [
   "Tell me about yourself",
+  "What internships have you done?",
   "What are your biggest hackathon wins?",
   "Tell me about ORION",
   "Tell me about TrueHire AI",

@@ -1,5 +1,6 @@
 export const dynamic = "force-dynamic";
 
+import { LabPage } from "@/components/lab/lab-page";
 import { PortfolioPage } from "@/components/portfolio-page";
 import {
   getProfile,
@@ -22,7 +23,9 @@ import {
   getActiveResume,
 } from "@/lib/public-data";
 
-export default async function Home() {
+export default async function Home({ searchParams }: { searchParams: Promise<{ view?: string }> }) {
+  // The previous design stays available at /?view=classic for comparison.
+  const Page = (await searchParams).view === "classic" ? PortfolioPage : LabPage;
   const [
     profile,
     hero,
@@ -107,7 +110,7 @@ export default async function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
       />
-      <PortfolioPage
+      <Page
         data={{
           profile,
           hero,
