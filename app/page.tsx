@@ -22,6 +22,7 @@ import {
   getTestimonials,
   getActiveResume,
 } from "@/lib/public-data";
+import { SITE_URL } from "@/lib/site";
 
 export default async function Home({ searchParams }: { searchParams: Promise<{ view?: string }> }) {
   // The previous design stays available at /?view=classic for comparison.
@@ -75,7 +76,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ v
     "@context": "https://schema.org",
     "@type": "Person",
     name: profile?.name || "Muhammad Haashid",
-    url: siteSettings?.canonicalUrl || "https://example.com",
+    url: siteSettings?.canonicalUrl || SITE_URL,
     sameAs: [githubLink?.url, linkedinLink?.url].filter(Boolean),
     affiliation: {
       "@type": "CollegeOrUniversity",
@@ -94,7 +95,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ v
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: siteSettings?.siteTitle || "Muhammad Haashid Portfolio",
-    url: siteSettings?.canonicalUrl || "https://example.com",
+    url: siteSettings?.canonicalUrl || SITE_URL,
     description:
       siteSettings?.metaDescription ||
       "Portfolio of Muhammad Haashid, an AI, Blockchain, IoT and full-stack engineering builder.",

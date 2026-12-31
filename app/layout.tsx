@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { getActiveTheme, getSiteSettings } from "@/lib/public-data";
+import { SITE_URL } from "@/lib/site";
 import { getThemeMarkup } from "@/lib/theme-tokens";
 import "./globals.css";
 
@@ -33,16 +34,17 @@ export async function generateMetadata(): Promise<Metadata> {
     const ogImage = settings?.ogImageUrl || "/haashid-avatar.png";
 
     return {
-      metadataBase: new URL(settings?.canonicalUrl || "https://haashid.vercel.app"),
+      metadataBase: new URL(settings?.canonicalUrl || SITE_URL),
       title,
       description,
       alternates: {
-        canonical: "/"
+        // Relative to the page being viewed, so each page names itself and not the home page.
+        canonical: "./"
       },
       openGraph: {
         title: ogTitle,
         description: ogDescription,
-        url: "/",
+        url: "./",
         siteName: title,
         images: [
           {

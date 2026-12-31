@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/lib/site";
 import { db } from "@/lib/db";
 import { cache } from "react";
 
@@ -51,7 +52,7 @@ const FALLBACK_SITE_SETTINGS = {
   siteTitle: "Muhammad Haashid — AI Engineer & Technical Builder",
   metaDescription:
     "Portfolio of Muhammad Haashid, an AI, Blockchain, IoT and full-stack engineering builder based in Mangalore, India.",
-  canonicalUrl: "https://haashid.vercel.app",
+  canonicalUrl: SITE_URL,
   ogTitle: "Muhammad Haashid — AI Engineer & Technical Builder",
   ogDescription:
     "Building intelligent systems at the intersection of AI, Blockchain, and IoT.",
