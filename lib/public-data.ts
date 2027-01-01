@@ -11,7 +11,7 @@ const FALLBACK_PROFILE = {
   shortBio:
     "Building intelligent systems at the intersection of AI, Blockchain, and IoT. I architect solutions that scale, reason, and adapt.",
   fullBio:
-    "I am Muhammad Haashid — an AI engineer, full-stack builder, and student founder passionate about systems that think. " +
+    "I am Muhammad Haashid — an AI engineer, full-stack builder, and founder passionate about systems that think. " +
     "I build multi-agent AI platforms, decentralized systems, and IoT-enabled solutions that push the boundary of what software can do. " +
     "As Founding President of ICSB Club and Chairperson of IEEE SMC at P.A. College of Engineering, I lead communities and run technical workshops that have reached 300+ students.",
   location: "Mangalore, India",
@@ -19,7 +19,7 @@ const FALLBACK_PROFILE = {
   avatarUrl: "/haashid-avatar.png",
   avatarAlt: "Muhammad Haashid",
   availabilityStatus: "OPEN_TO_OPPORTUNITIES",
-  availabilityMessage: "Open to internships and collaborations",
+  availabilityMessage: "Open to full-time AI / software engineering roles in the Gulf, and to collaborations",
   preferredRoles: ["AI Engineer", "Full Stack Developer", "Technical Lead"],
   remoteOk: true,
   hybridOk: true,
@@ -35,7 +35,7 @@ const FALLBACK_HERO = {
   heading: "I build systems that solve real problems.",
   subtitle: "",
   description:
-    "Engineering student, builder, and technical leader focused on turning ambitious ideas into working systems.",
+    "AI engineer, builder, and technical leader focused on turning ambitious ideas into working systems.",
   badge: "Available for new opportunities",
   primaryCta: "View Projects",
   primaryCtaUrl: "#projects",
@@ -431,8 +431,8 @@ const FALLBACK_EDUCATION = [
     institution: "P.A. College of Engineering",
     degree: "Bachelor of Engineering (B.E.)",
     field: "Computer Science & Engineering",
-    startDate: new Date("2022-09-01"),
-    endDate: new Date("2026-06-30"),
+    startDate: null,
+    endDate: new Date("2027-06-30"),
     isCurrent: true,
     description: "Specializing in AI systems, distributed systems, and embedded computing.",
     grade: null,

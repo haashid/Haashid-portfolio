@@ -414,7 +414,7 @@ export function LabPage({ data }: { data: PortfolioData }) {
             {records.education.map((item) => (
               <li key={item.id}>
                 <h3>{[item.degree, item.field].filter(Boolean).join(", ")}</h3>
-                <p className={styles.org}>{item.institution}, {span(item.startDate, item.endDate)}</p>
+                <p className={styles.org}>{[item.institution, item.isCurrent && item.endDate ? `completing ${year(item.endDate)}` : span(item.startDate, item.endDate)].filter(Boolean).join(", ")}</p>
                 {item.description && <p>{item.description}</p>}
                 {item.grade && <p>{item.grade}</p>}
               </li>

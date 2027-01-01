@@ -1078,7 +1078,7 @@ export function PortfolioPage({ data }: { data: PortfolioData }) {
             {data.education.map((item, idx) => (
               <Reveal key={item.id} delay={idx * 0.06}>
                 <article className="content-card content-card-body">
-                  <p className="eyebrow">{item.startDate ? new Date(item.startDate).getFullYear() : ""}{item.endDate ? ` – ${new Date(item.endDate).getFullYear()}` : item.isCurrent ? " – Present" : ""}</p>
+                  <p className="eyebrow">{item.startDate ? new Date(item.startDate).getFullYear() : ""}{item.endDate ? `${item.startDate ? " – " : item.isCurrent ? "Completing " : ""}${new Date(item.endDate).getFullYear()}` : item.isCurrent ? " – Present" : ""}</p>
                   <h3>{item.degree}{item.field ? ` · ${item.field}` : ""}</h3>
                   <strong>{item.institution}</strong>
                   {item.grade && <p>{item.grade}</p>}
